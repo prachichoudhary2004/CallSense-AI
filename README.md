@@ -45,17 +45,22 @@ CallSense-AI/
 ├── .env                # API key configuration (not included in repo)
 └── README.md           # Project documentation
 ```
-
+---
 🤝 Contributing
+---
 Contributions are welcome! 
 Feel free to fork the repo and submit pull requests with improvements or new features.
 
 👩‍💻 Author & Maintainer
+---
 Built with ❤️ by Prachi Choudhary
 
 🔗 GitHub:   https://github.com/prachichoudhary2004
+
 💼 LinkedIn: https://www.linkedin.com/in/prachichoudhary2004
+
 ✉️ Email:   prachichoudhary.0504@gmail.com
 
 ⭐ Support
+---
 If you find this project helpful, please consider giving it a star ⭐ on GitHub!
