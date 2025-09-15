@@ -1,122 +1,103 @@
-# Customer Call Transcript Analyzer
+📞 CallSense-AI
 
-A Flask web application that analyzes customer call transcripts using the Groq API to generate summaries and sentiment analysis, then saves results to CSV.
+Analyze customer call transcripts with AI-powered summarization & sentiment detection.
 
-## Features
+🚀 Overview
 
-- **Web Interface**: Simple HTML form to paste transcripts and get instant analysis
-- **REST API**: POST endpoint `/analyze` for programmatic access
-- **Groq Integration**: Uses Groq API for AI-powered summary and sentiment analysis
-- **CSV Storage**: Automatically saves all results to `call_analysis.csv`
-- **Mock Mode**: Works without API key for testing and demos
-- **Error Handling**: Robust error handling with clear error messages
+CallSense-AI is a Python-based application that processes customer call transcripts to generate concise summaries and detect the customer’s sentiment. The results are saved into a structured CSV file, making it easier for businesses to analyze customer interactions at scale.
 
-## Installation
+This project demonstrates how LLMs + sentiment analysis can streamline customer support and feedback insights.
 
-1. **Create a virtual environment:**
-   ```bash
-   python -m venv venv
-   ```
+✨ Features
 
-2. **Activate the virtual environment:**
-   - Windows: `venv\Scripts\activate`
-   - macOS/Linux: `source venv/bin/activate`
+📝 Input a customer call transcript (via API endpoint or command line).
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+🤖 Uses Groq API to:
 
-## Configuration
+Summarize conversations into 2–3 sentences.
 
-### Set up Groq API Key
+Classify sentiment as Positive / Neutral / Negative.
 
-**Option 1: Environment Variable**
-```bash
-export GROQ_API_KEY=your_groq_api_key_here
-```
+📊 Saves results into call_analysis.csv with the following columns:
 
-**Option 2: .env file (recommended)**
-Create a `.env` file in the project directory:
-```
-GROQ_API_KEY=your_groq_api_key_here
-```
+Transcript | Summary | Sentiment
 
-### Mock Mode
-If no `GROQ_API_KEY` is provided, the app runs in mock mode with simulated responses for testing.
+🖥️ Prints results directly in the console for instant feedback.
 
-## Usage
+⚙️ Tech Stack
 
-### Start the Server
-```bash
+Python 3.9+
+
+FastAPI / Flask (for endpoints, if running as a service)
+
+Groq API (for summarization & sentiment analysis)
+
+Pandas (for CSV handling)
+
+📂 Project Structure
+CallSense-AI/
+│
+├── app.py                # Main application script
+├── requirements.txt      # Dependencies
+├── call_analysis.csv     # Output file (generated after running)
+├── .env                  # API key configuration (not included in repo)
+└── README.md             # Project documentation
+
+▶️ Getting Started
+1️⃣ Clone the repository
+git clone https://github.com/prachichoudhary2004/CallSense-AI.git
+cd CallSense-AI
+
+2️⃣ Create a virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate   # Linux/Mac
+venv\Scripts\activate      # Windows
+
+3️⃣ Install dependencies
+pip install -r requirements.txt
+
+4️⃣ Configure API Key
+
+Create a .env file in the root directory and add your Groq API key:
+
+GROQ_API_KEY=your_api_key_here
+
+5️⃣ Run the app
 python app.py
-```
 
-The server will start at `http://127.0.0.1:5000`
+📊 Example
 
-### Web Interface
-1. Open `http://127.0.0.1:5000` in your browser
-2. Paste a customer call transcript in the textarea
-3. Click "Analyze Transcript"
-4. View the summary and sentiment results
-5. Results are automatically saved to `call_analysis.csv`
+Input Transcript:
 
-### API Usage
+Hi, I was trying to book a slot yesterday but the payment failed. Can you help me reschedule?
 
-**Analyze a transcript:**
-```bash
-curl -X POST http://127.0.0.1:5000/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"transcript":"Hi, I was trying to book a slot yesterday but the payment failed and I keep getting an error. I tried again and it charged me twice. I am frustrated and want a refund."}'
-```
 
-**Expected Response:**
-```json
-{
-  "transcript": "Hi, I was trying to book a slot yesterday but the payment failed and I keep getting an error. I tried again and it charged me twice. I am frustrated and want a refund.",
-  "summary": "Customer experienced payment failures while booking and was double-charged, requesting a refund.",
-  "sentiment": "negative"
-}
-```
+Output (Console & CSV):
 
-## CSV Output
+Transcript: Hi, I was trying to book a slot yesterday but the payment failed. Can you help me reschedule?
+Summary: Customer faced a payment failure while booking a slot and is seeking help to reschedule.
+Sentiment: Negative
 
-Results are saved to `call_analysis.csv` with the following format:
-```csv
-Transcript,Summary,Sentiment
-"Hi, I was trying to book a slot yesterday but the payment failed and I keep getting an error. I tried again and it charged me twice. I am frustrated and want a refund.","Customer experienced payment failures while booking and was double-charged, requesting a refund.",negative
-```
 
-## API Endpoints
+Saved in call_analysis.csv:
 
-### GET /
-- Returns the web interface HTML form
+Transcript	Summary	Sentiment
+Hi, I was trying to book a slot yesterday but the payment failed. Can you help me reschedule?	Customer faced a payment failure while booking a slot and is seeking help to reschedule.	Negative
+📌 Future Improvements
 
-### POST /analyze
-- **Input**: JSON with `transcript` field
-- **Output**: JSON with `transcript`, `summary`, and `sentiment` fields
-- **Errors**: Returns appropriate HTTP status codes with error messages
+Support for batch transcript uploads.
 
-## Sample Test Commands
+Advanced emotion detection (e.g., frustration, happiness).
 
-See `README_demo_commands.txt` for quick test commands.
+Export results into JSON / Excel / Database.
 
-## Files Structure
+🤝 Contributing
 
-- `app.py` - Main Flask application
-- `requirements.txt` - Python dependencies
-- `sample_transcripts.txt` - Sample transcripts for testing
-- `call_analysis.csv` - Generated CSV with analysis results
-- `video_script.txt` - Demo video script
-- `README_demo_commands.txt` - Quick test commands
+Contributions are welcome! Feel free to fork the repo and submit pull requests with improvements or new features.
 
-## Troubleshooting
 
-1. **Import errors**: Ensure virtual environment is activated and dependencies are installed
-2. **API errors**: Check your Groq API key is valid and has sufficient credits
-3. **CSV errors**: Ensure write permissions in the project directory
-4. **Port conflicts**: Change the port in `app.py` if 5000 is already in use
+Built with ❤️ by Prachi Choudhary:
 
-## Development
-
-The application includes comprehensive error handling, logging, and is ready for production deployment with minor configuration changes.
+🔗 GitHub: prachichoudhary2004
+💼 LinkedIn: Prachi Choudhary
+✉️ Reach me at: prachichoudhary.0504@gmail.com
