@@ -2,9 +2,6 @@
 _Analyze customer call transcripts with AI-powered summarization & sentiment detection._  
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)  
-![License](https://img.shields.io/badge/License-MIT-green)  
-![Status](https://img.shields.io/badge/Status-Active-success)  
-![Stars](https://img.shields.io/github/stars/prachichoudhary2004/CallSense-AI?style=social)  
 
 ---
 
