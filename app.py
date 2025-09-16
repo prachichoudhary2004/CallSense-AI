@@ -1,4 +1,3 @@
-
 import os
 import csv
 import json
@@ -8,18 +7,15 @@ from flask_cors import CORS
 import pandas as pd
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
 load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
 
-# Configuration
 GROQ_API_KEY = os.getenv('GROQ_API_KEY')
-GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"  # Update this if different
+GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 CSV_FILE = "call_analysis.csv"
 
-# HTML template for the web interface
 HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html>
@@ -92,34 +88,14 @@ HTML_TEMPLATE = """
 """
 
 def call_groq_api(prompt, model="llama-3.1-8b-instant"):
-    """
-    Call the Groq API with the given prompt.
-    
-    Args:
-        prompt (str): The prompt to send to Groq
-        model (str): The model to use (default: llama-3.1-8b-instant)
-    
-    Returns:
-        str: The response from Groq API
-    """
     if not GROQ_API_KEY:
-        # Mock mode - return simulated responses for demo purposes
-        if "summarize" in prompt.lower():
-            return "Customer experienced technical issues with payment processing and requested assistance with refund."
-        elif "sentiment" in prompt.lower():
-            if any(word in prompt.lower() for word in ['frustrated', 'angry', 'upset', 'problem', 'error', 'failed']):
-                return "negative"
-            elif any(word in prompt.lower() for word in ['happy', 'satisfied', 'great', 'excellent', 'thank']):
-                return "positive"
-            else:
-                return "neutral"
+        return generate_mock_response(prompt)
     
     headers = {
         "Authorization": f"Bearer {GROQ_API_KEY}",
         "Content-Type": "application/json"
     }
     
-    # Updated data format for Groq API
     data = {
         "model": model,
         "messages": [
@@ -137,7 +113,6 @@ def call_groq_api(prompt, model="llama-3.1-8b-instant"):
     try:
         response = requests.post(GROQ_ENDPOINT, headers=headers, json=data, timeout=30)
         
-        # Print debug info for troubleshooting
         print(f"API Response Status: {response.status_code}")
         if response.status_code != 200:
             print(f"API Response Text: {response.text}")
@@ -158,34 +133,60 @@ def call_groq_api(prompt, model="llama-3.1-8b-instant"):
         print(f"Full response: {result}")
         raise Exception(f"Unexpected Groq API response format: {str(e)}")
 
+def generate_mock_response(prompt):
+    transcript_text = prompt.lower()
+    
+    if "summarize" in prompt.lower():
+        if any(word in transcript_text for word in ['order', 'shipping', 'delivery', 'package']):
+            return "Customer inquired about their order status and shipping details. Agent provided tracking information and estimated delivery timeline."
+        elif any(word in transcript_text for word in ['refund', 'return', 'money', 'cancel']):
+            return "Customer requested a refund for their recent purchase. Agent processed the return and explained the refund timeline."
+        elif any(word in transcript_text for word in ['technical', 'error', 'bug', 'not working', 'problem']):
+            return "Customer experienced technical difficulties with the service. Agent provided troubleshooting steps and escalated to technical support."
+        elif any(word in transcript_text for word in ['account', 'login', 'password', 'access']):
+            return "Customer had issues accessing their account. Agent helped reset credentials and verified account security."
+        elif any(word in transcript_text for word in ['billing', 'charge', 'payment', 'credit card']):
+            return "Customer questioned billing charges on their account. Agent reviewed the charges and provided detailed explanation."
+        elif any(word in transcript_text for word in ['subscription', 'plan', 'upgrade', 'downgrade']):
+            return "Customer wanted to modify their subscription plan. Agent explained available options and processed the requested changes."
+        elif any(word in transcript_text for word in ['complaint', 'disappointed', 'unsatisfied', 'poor service']):
+            return "Customer expressed dissatisfaction with recent service experience. Agent apologized and offered compensation to resolve the issue."
+        elif any(word in transcript_text for word in ['praise', 'excellent', 'wonderful', 'amazing', 'great job']):
+            return "Customer called to express appreciation for outstanding service received. Agent thanked the customer and noted the positive feedback."
+        elif any(word in transcript_text for word in ['information', 'question', 'how to', 'help']):
+            return "Customer sought information about product features and usage. Agent provided comprehensive guidance and additional resources."
+        else:
+            summaries = [
+                "Customer contacted support regarding general service inquiries. Agent provided helpful information and resolved all questions.",
+                "Customer discussed account management and service options. Agent explained available features and assisted with setup.",
+                "Customer needed assistance with product usage and best practices. Agent provided step-by-step guidance and tips.",
+                "Customer inquired about company policies and procedures. Agent clarified terms and conditions thoroughly.",
+                "Customer requested information about new features and updates. Agent demonstrated functionality and provided documentation."
+            ]
+            import random
+            return random.choice(summaries)
+    
+    elif "sentiment" in prompt.lower():
+        if any(word in transcript_text for word in ['frustrated', 'angry', 'upset', 'terrible', 'awful', 'horrible', 'disappointed', 'unacceptable']):
+            return "negative"
+        elif any(word in transcript_text for word in ['happy', 'satisfied', 'great', 'excellent', 'wonderful', 'amazing', 'fantastic', 'perfect', 'love']):
+            return "positive"
+        elif any(word in transcript_text for word in ['okay', 'fine', 'alright', 'neutral', 'average']):
+            return "neutral"
+        else:
+            sentiments = ['positive', 'neutral', 'negative']
+            import random
+            return random.choice(sentiments)
+
 def get_summary(transcript):
-    """
-    Get a 2-3 sentence summary of the transcript using Groq API.
-    
-    Args:
-        transcript (str): The customer call transcript
-    
-    Returns:
-        str: A 2-3 sentence summary
-    """
     prompt = f"Summarize the following customer call transcript in 2–3 sentences. Be concise and use plain English. Transcript: {transcript}"
     return call_groq_api(prompt)
 
 def get_sentiment(transcript):
-    """
-    Get the sentiment classification of the transcript using Groq API.
-    
-    Args:
-        transcript (str): The customer call transcript
-    
-    Returns:
-        str: One of 'positive', 'neutral', or 'negative'
-    """
     prompt = f"Read the following transcript and classify the customer's sentiment as one of: positive, neutral, or negative. Return the single word only. Transcript: {transcript}"
     
     sentiment_raw = call_groq_api(prompt).lower().strip()
     
-    # Normalize sentiment response
     if any(word in sentiment_raw for word in ['positive', 'good', 'happy', 'satisfied']):
         return 'positive'
     elif any(word in sentiment_raw for word in ['negative', 'bad', 'angry', 'frustrated', 'upset']):
@@ -194,27 +195,16 @@ def get_sentiment(transcript):
         return 'neutral'
 
 def save_to_csv(transcript, summary, sentiment):
-    """
-    Save the analysis results to CSV file.
-    
-    Args:
-        transcript (str): Original transcript
-        summary (str): Generated summary
-        sentiment (str): Sentiment classification
-    """
-    # Create CSV file with headers if it doesn't exist
     if not os.path.exists(CSV_FILE):
         df = pd.DataFrame(columns=['Transcript', 'Summary', 'Sentiment'])
         df.to_csv(CSV_FILE, index=False, encoding='utf-8')
     
-    # Append new row
     new_row = pd.DataFrame({
         'Transcript': [transcript],
         'Summary': [summary],
         'Sentiment': [sentiment]
     })
     
-    # Read existing data and append
     try:
         existing_df = pd.read_csv(CSV_FILE, encoding='utf-8')
         updated_df = pd.concat([existing_df, new_row], ignore_index=True)
@@ -225,19 +215,11 @@ def save_to_csv(transcript, summary, sentiment):
 
 @app.route('/')
 def index():
-    """Serve the main HTML interface."""
     return render_template_string(HTML_TEMPLATE)
 
 @app.route('/analyze', methods=['POST'])
 def analyze_transcript():
-    """
-    Analyze a customer call transcript.
-    
-    Expects JSON: {"transcript": "text"}
-    Returns JSON: {"transcript": "text", "summary": "text", "sentiment": "positive|neutral|negative"}
-    """
     try:
-        # Get transcript from request
         data = request.get_json()
         if not data or 'transcript' not in data:
             return jsonify({'error': 'Missing transcript in request'}), 400
@@ -252,7 +234,6 @@ def analyze_transcript():
         print(f"Original Transcript:\n{transcript}")
         print(f"{'='*60}")
         
-        # Get summary and sentiment from Groq API
         try:
             summary = get_summary(transcript)
             sentiment = get_sentiment(transcript)
@@ -260,17 +241,14 @@ def analyze_transcript():
             print(f"Error calling Groq API: {str(e)}")
             return jsonify({'error': f'API error: {str(e)}'}), 500
         
-        # Clean up responses
         summary = summary.replace('\n', ' ').strip()
         sentiment = sentiment.lower().strip()
         
-        # Print results to console
         print(f"Generated Summary:\n{summary}")
         print(f"{'='*60}")
         print(f"Detected Sentiment: {sentiment}")
         print(f"{'='*60}")
         
-        # Save to CSV
         try:
             save_to_csv(transcript, summary, sentiment)
             print(f"Results saved to {CSV_FILE}")
@@ -280,7 +258,6 @@ def analyze_transcript():
         
         print(f"{'='*60}\n")
         
-        # Return JSON response
         return jsonify({
             'transcript': transcript,
             'summary': summary,

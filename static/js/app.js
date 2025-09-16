@@ -1,4 +1,3 @@
-// CallAnalyzer Pro - Frontend Application
 class CallAnalyzerApp {
     constructor() {
         this.currentSection = 'analyzer';
@@ -27,7 +26,6 @@ class CallAnalyzerApp {
         const themeIcon = document.getElementById('themeIcon');
         const body = document.body;
 
-        // Apply saved theme
         if (this.darkMode) {
             body.classList.add('dark-mode');
             themeIcon.className = 'fas fa-sun';
@@ -36,7 +34,6 @@ class CallAnalyzerApp {
             themeIcon.className = 'fas fa-moon';
         }
 
-        // Theme toggle event listener
         themeToggle.addEventListener('click', () => {
             this.darkMode = !this.darkMode;
             localStorage.setItem('darkMode', this.darkMode);
@@ -44,7 +41,6 @@ class CallAnalyzerApp {
             body.classList.toggle('dark-mode', this.darkMode);
             themeIcon.className = this.darkMode ? 'fas fa-sun' : 'fas fa-moon';
             
-            // Add smooth transition effect
             themeToggle.style.transform = 'rotate(360deg)';
             setTimeout(() => {
                 themeToggle.style.transform = 'rotate(0deg)';
@@ -60,7 +56,6 @@ class CallAnalyzerApp {
     initProgressBar() {
         this.progressBar = document.getElementById('progressBar');
         
-        // Show progress during page load
         window.addEventListener('load', () => {
             this.updateProgress(100);
             setTimeout(() => {
@@ -78,7 +73,6 @@ class CallAnalyzerApp {
         const fab = document.getElementById('fab');
         let fabTimeout;
 
-        // Show/hide FAB based on scroll
         window.addEventListener('scroll', () => {
             clearTimeout(fabTimeout);
             fab.style.opacity = '1';
@@ -92,21 +86,17 @@ class CallAnalyzerApp {
             }, 2000);
         });
 
-        // FAB click handler
         fab.addEventListener('click', () => {
-            // Animate FAB
             fab.style.transform = 'scale(0.9)';
             setTimeout(() => {
                 fab.style.transform = 'scale(1)';
             }, 150);
 
-            // Quick actions menu (can be expanded)
             this.showToast('Quick analyze shortcut: Ctrl+Enter', 'info');
         });
     }
 
     initAdvancedAnimations() {
-        // Intersection Observer for scroll animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -120,12 +110,10 @@ class CallAnalyzerApp {
             });
         }, observerOptions);
 
-        // Observe elements with animation classes
         document.querySelectorAll('.animate-left, .animate-right, .animate-up').forEach(el => {
             observer.observe(el);
         });
 
-        // Add hover effects to cards
         document.querySelectorAll('.card, .dashboard-card').forEach(card => {
             card.addEventListener('mouseenter', () => {
                 card.style.transform = 'translateY(-5px) scale(1.02)';
@@ -136,7 +124,6 @@ class CallAnalyzerApp {
             });
         });
 
-        // Add ripple effect to buttons
         document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
             button.addEventListener('click', (e) => {
                 this.createRippleEffect(e, button);
@@ -174,7 +161,6 @@ class CallAnalyzerApp {
     }
 
     setupEventListeners() {
-        // Navigation
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -183,21 +169,18 @@ class CallAnalyzerApp {
             });
         });
 
-        // Input options
         document.querySelectorAll('.btn-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 this.switchInputMode(btn.dataset.input);
             });
         });
 
-        // Text input
         const transcript = document.getElementById('transcript');
         transcript.addEventListener('input', () => {
             this.updateCharCount();
             this.validateInput();
         });
 
-        // File input
         const fileInput = document.getElementById('fileInput');
         const fileDropZone = document.getElementById('fileDropZone');
         const fileBrowse = document.querySelector('.file-browse');
@@ -205,7 +188,6 @@ class CallAnalyzerApp {
         fileBrowse.addEventListener('click', () => fileInput.click());
         fileInput.addEventListener('change', (e) => this.handleFileSelect(e));
 
-        // Drag and drop
         fileDropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             fileDropZone.classList.add('drag-over');
@@ -221,7 +203,6 @@ class CallAnalyzerApp {
             this.handleFileSelect(e);
         });
 
-        // Buttons
         document.getElementById('analyzeBtn').addEventListener('click', () => this.analyzeTranscript());
         document.getElementById('sampleBtn').addEventListener('click', () => this.loadSample());
         document.getElementById('clearText').addEventListener('click', () => this.clearText());
@@ -229,11 +210,9 @@ class CallAnalyzerApp {
         document.getElementById('shareBtn').addEventListener('click', () => this.shareResults());
         document.getElementById('copySummary').addEventListener('click', () => this.copySummary());
 
-        // History filters
         document.getElementById('sentimentFilter').addEventListener('change', () => this.filterHistory());
         document.getElementById('searchHistory').addEventListener('input', () => this.filterHistory());
 
-        // Modal
         document.getElementById('modalClose').addEventListener('click', () => this.closeModal());
         document.getElementById('detailModal').addEventListener('click', (e) => {
             if (e.target.id === 'detailModal') this.closeModal();
@@ -254,7 +233,6 @@ class CallAnalyzerApp {
         this.updateProgress(10);
 
         try {
-            // Simulate progress updates
             const progressSteps = [20, 40, 60, 80, 95];
             let stepIndex = 0;
             
@@ -309,7 +287,6 @@ class CallAnalyzerApp {
         document.getElementById('resultsContent').style.display = 'none';
         document.getElementById('loadingState').style.display = 'block';
         
-        // Animate loading messages
         const messages = [
             'Processing with AI...',
             'Analyzing sentiment...',
@@ -354,21 +331,17 @@ class CallAnalyzerApp {
         const container = document.getElementById('toastContainer');
         container.appendChild(toast);
 
-        // Add entrance animation
         setTimeout(() => toast.classList.add('show'), 10);
 
-        // Auto remove
         const timeoutId = setTimeout(() => {
             this.removeToast(toast);
         }, duration);
 
-        // Manual close
         toast.querySelector('.toast-close').addEventListener('click', () => {
             clearTimeout(timeoutId);
             this.removeToast(toast);
         });
 
-        // Add haptic feedback for mobile
         if ('vibrate' in navigator) {
             navigator.vibrate(type === 'error' ? [100, 50, 100] : 50);
         }
@@ -385,30 +358,25 @@ class CallAnalyzerApp {
 
     setupKeyboardShortcuts() {
         document.addEventListener('keydown', (e) => {
-            // Ctrl+Enter to analyze
             if (e.ctrlKey && e.key === 'Enter') {
                 e.preventDefault();
                 this.analyzeTranscript();
             }
             
-            // Ctrl+L to load sample
             if (e.ctrlKey && e.key === 'l') {
                 e.preventDefault();
                 this.loadSample();
             }
             
-            // Ctrl+D to toggle dark mode
             if (e.ctrlKey && e.key === 'd') {
                 e.preventDefault();
                 document.getElementById('themeToggle').click();
             }
             
-            // Escape to close modal
             if (e.key === 'Escape') {
                 this.closeModal();
             }
             
-            // Tab navigation between sections
             if (e.key === 'Tab' && e.altKey) {
                 e.preventDefault();
                 const sections = ['analyzer', 'dashboard', 'history'];
@@ -420,13 +388,11 @@ class CallAnalyzerApp {
     }
 
     showSection(sectionId) {
-        // Update navigation
         document.querySelectorAll('.nav-link').forEach(link => {
             link.classList.remove('active');
         });
         document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
 
-        // Update sections
         document.querySelectorAll('.section').forEach(section => {
             section.classList.remove('active');
         });
@@ -434,7 +400,6 @@ class CallAnalyzerApp {
 
         this.currentSection = sectionId;
 
-        // Load section-specific data
         if (sectionId === 'dashboard') {
             this.updateDashboard();
         } else if (sectionId === 'history') {
@@ -443,13 +408,11 @@ class CallAnalyzerApp {
     }
 
     switchInputMode(type) {
-        // Update buttons
         document.querySelectorAll('.btn-option').forEach(btn => {
             btn.classList.remove('active');
         });
         document.querySelector(`[data-input="${type}"]`).classList.add('active');
 
-        // Update input containers
         document.querySelectorAll('.text-input, .file-input').forEach(container => {
             container.classList.remove('active');
         });
@@ -462,7 +425,6 @@ class CallAnalyzerApp {
         const count = transcript.value.length;
         charCount.textContent = `${count.toLocaleString()} characters`;
         
-        // Update color based on length
         if (count > 10000) {
             charCount.style.color = 'var(--error)';
         } else if (count > 5000) {
@@ -491,19 +453,16 @@ class CallAnalyzerApp {
 
         const file = files[0];
         
-        // Validate file type
         if (!file.type.match('text.*') && !file.name.endsWith('.txt') && !file.name.endsWith('.csv')) {
             this.showToast('Please upload a text file (.txt, .csv)', 'error');
             return;
         }
 
-        // Validate file size (1MB limit)
         if (file.size > 1024 * 1024) {
             this.showToast('File size must be less than 1MB', 'error');
             return;
         }
 
-        // Read file
         const reader = new FileReader();
         reader.onload = (e) => {
             document.getElementById('transcript').value = e.target.result;
@@ -547,21 +506,16 @@ class CallAnalyzerApp {
         const resultsContent = document.getElementById('resultsContent');
         const resultsActions = document.querySelector('.results-actions');
 
-        // Hide loading, show results
         loadingState.style.display = 'none';
         resultsContent.style.display = 'block';
         resultsActions.style.display = 'flex';
 
-        // Update sentiment display
         this.updateSentimentDisplay(result.sentiment);
 
-        // Update summary
         document.getElementById('summaryContent').textContent = result.summary;
 
-        // Update insights
         this.updateInsights(result);
 
-        // Animate results appearance
         resultsContent.style.opacity = '0';
         resultsContent.style.transform = 'translateY(20px)';
         
@@ -576,11 +530,9 @@ class CallAnalyzerApp {
         const badge = document.getElementById('sentimentBadge');
         const meter = document.getElementById('sentimentMeter');
 
-        // Update badge
         badge.textContent = sentiment;
         badge.className = `sentiment-badge ${sentiment}`;
 
-        // Update meter
         let width;
         switch (sentiment) {
             case 'negative':
@@ -675,7 +627,6 @@ class CallAnalyzerApp {
 
         this.analysisHistory.unshift(analysisResult);
         
-        // Keep only last 50 analyses
         if (this.analysisHistory.length > 50) {
             this.analysisHistory = this.analysisHistory.slice(0, 50);
         }
@@ -691,7 +642,6 @@ class CallAnalyzerApp {
             return acc;
         }, {});
 
-        // Update hero stats
         document.getElementById('totalAnalyzed').textContent = totalAnalyzed;
         
         if (totalAnalyzed > 0) {
@@ -699,7 +649,6 @@ class CallAnalyzerApp {
             document.getElementById('avgSentiment').textContent = avgSentiment;
         }
 
-        // Update dashboard stats
         document.getElementById('positiveCount').textContent = sentimentCounts.positive || 0;
         document.getElementById('neutralCount').textContent = sentimentCounts.neutral || 0;
         document.getElementById('negativeCount').textContent = sentimentCounts.negative || 0;
@@ -741,26 +690,90 @@ class CallAnalyzerApp {
                 datasets: [{
                     data: [0, 0, 0],
                     backgroundColor: [
-                        'var(--positive)',
-                        'var(--neutral)',
-                        'var(--negative)'
+                        '#10B981',
+                        '#6B7280', 
+                        '#EF4444'
                     ],
-                    borderWidth: 0,
-                    hoverOffset: 10
+                    borderColor: [
+                        '#059669',
+                        '#4B5563',
+                        '#DC2626'
+                    ],
+                    borderWidth: 2,
+                    hoverOffset: 15,
+                    hoverBorderWidth: 3,
+                    hoverBackgroundColor: [
+                        '#34D399',
+                        '#9CA3AF',
+                        '#F87171'
+                    ]
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                cutout: '60%',
                 plugins: {
                     legend: {
                         position: 'bottom',
                         labels: {
-                            padding: 20,
+                            padding: 25,
                             usePointStyle: true,
-                            color: 'var(--text-primary)'
+                            pointStyle: 'circle',
+                            font: {
+                                size: 14,
+                                weight: '500'
+                            },
+                            color: 'var(--text-primary)',
+                            generateLabels: function(chart) {
+                                const data = chart.data;
+                                if (data.labels.length && data.datasets.length) {
+                                    return data.labels.map((label, i) => {
+                                        const dataset = data.datasets[0];
+                                        const value = dataset.data[i];
+                                        const total = dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                                        
+                                        return {
+                                            text: `${label} (${percentage}%)`,
+                                            fillStyle: dataset.backgroundColor[i],
+                                            strokeStyle: dataset.borderColor[i],
+                                            lineWidth: dataset.borderWidth,
+                                            hidden: false,
+                                            index: i
+                                        };
+                                    });
+                                }
+                                return [];
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#374151',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        displayColors: true,
+                        callbacks: {
+                            label: function(context) {
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = total > 0 ? Math.round((context.parsed / total) * 100) : 0;
+                                return `${context.label}: ${context.parsed} (${percentage}%)`;
+                            }
                         }
                     }
+                },
+                animation: {
+                    animateRotate: true,
+                    animateScale: true,
+                    duration: 1000,
+                    easing: 'easeOutQuart'
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'point'
                 }
             }
         });
@@ -940,7 +953,6 @@ class CallAnalyzerApp {
                 title: 'Call Analysis Results',
                 text: shareText
             }).catch(() => {
-                // Fallback to clipboard
                 this.copyToClipboard(shareText);
             });
         } else {
@@ -957,7 +969,6 @@ class CallAnalyzerApp {
     }
 }
 
-// Add CSS for additional animations
 const additionalStyles = `
     @keyframes slideOut {
         to {
@@ -1018,17 +1029,14 @@ const additionalStyles = `
     }
 `;
 
-// Add the additional styles to the document
 const styleSheet = document.createElement('style');
 styleSheet.textContent = additionalStyles;
 document.head.appendChild(styleSheet);
 
-// Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     window.app = new CallAnalyzerApp();
 });
 
-// Add CSS animations for ripple effect
 const style = document.createElement('style');
 style.textContent = `
     @keyframes ripple {
