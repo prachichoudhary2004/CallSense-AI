@@ -186,3 +186,48 @@ Customer: No, I just wanted to share the positive feedback. Keep up the great wo
 
 Agent: I apologize for the confusion. Let me look that up for you right away. I can see your order here, and it looks like there was a delay in our warehouse. Your order has actu\
 Customer: No, that's everything. Thanks again for your help!",Customer inquired about their order status and shipping details. Agent provided tracking information and estimated delivery timeline.,neutral,
+"Agent (A): Thank you for calling BrightNet Internet Services, this is Sarah. How can I help you today?
+
+Customer (C): Hi Sarah, I’m having trouble with my internet connection. It keeps dropping every few minutes.
+
+A: I’m sorry to hear that. Let me check your account. May I have your registered phone number or account ID?
+
+C: Sure, it’s 9876543210.
+
+A:",Customer had issues accessing their account. Agent helped reset credentials and verified account security.,neutral,
+"Customer: Hello! I just wanted to call and say how amazing your customer service has been. Sarah helped me last week with setting up my new account and she was absolutely wonderful.
+
+Agent: That's so wonderful to hear! I'll make sure to pass along your kind words to Sarah. She'll be thrilled to know how much her help meant to you.
+
+Customer: Please do! It's rare to find such helpful and patient service these days. You guys are doing something right!
+
+Agent: Thank you so much for taking the time to share this feedback. It really makes our day. Is there anything else I can help you with?
+
+Customer: No, I just wanted to share the positive feedback. Keep up the great work!",Customer had issues accessing their account. Agent helped reset credentials and verified account security.,positive,
+"Customer: Hi, I'm calling about my recent order #12345. I placed it three days ago but haven't received any shipping confirmation yet.
+
+Agent: I apologize for the confusion. Let me look that up for you right away. I can see your order here, and it looks like there was a delay in our warehouse. Your order has actually been shipped this morning and you should receive a tracking number within the next hour.
+
+Customer: Oh, that's great news! Thank you so much for checking on that. I was getting worried.
+
+Agent: No problem at all! Is there anything else I can help you with today?
+
+Customer: No, that's everything. Thanks again for your help!",Customer inquired about their order status and shipping details. Agent provided tracking information and estimated delivery timeline.,positive,
+"Customer: I'm extremely frustrated! I've been trying to cancel my subscription for weeks and your website keeps giving me errors. This is completely unacceptable!
+
+Agent: I sincerely apologize for the technical difficulties you've experienced. That must be very frustrating. Let me help you cancel that subscription right now.
+
+Customer: Finally! I've wasted so much time on this.
+
+Agent: I understand your frustration completely. I've successfully canceled your subscription and you'll receive a confirmation email shortly. I've also noted this technical issue for our IT team to investigate.
+
+Customer: Well, at least it's finally done. Thank you for actually helping me.",Customer requested a refund for their recent purchase. Agent processed the return and explained the refund timeline.,negative,
+"Customer: I'm extremely frustrated! I've been trying to cancel my subscription for weeks and your website keeps giving me errors. This is completely unacceptable!
+
+Agent: I sincerely apologize for the technical difficulties you've experienced. That must be very frustrating. Let me help you cancel that subscription right now.
+
+Customer: Finally! I've wasted so much time on this.
+
+Agent: I understand your frustration completely. I've successfully canceled your subscription and you'll receive a confirmation email shortly. I've also noted this technical issue for our IT team to investigate.
+
+Customer: Well, at least it's finally done. Thank you for actually helping me.",Customer requested a refund for their recent purchase. Agent processed the return and explained the refund timeline.,negative,
